@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/fort-logo-no-background.webp" type="image/png">
+    <title>Fort Developers</title>
+
+    <!-- Constant Open Graph / Facebook Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Fort Developers" />
+    <meta property="og:description" content="We build custom software, high-performance websites, e-commerce platforms, and scalable digital solutions engineered to give your brand the best on the web." />
+    <meta property="og:image" content="https://fortdevelopers492-hub.github.io/imagerepo/fort-developers-og-graph-social-media-preview-image.webp" />
+    <meta property="og:url" content="https://fortdevelopers.com.ng/" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fort Developers">
+    <meta name="twitter:description" content="We build custom software, high-performance websites, e-commerce platforms, and scalable digital solutions engineered to give your brand the best on the web.">
+    <meta name="twitter:image" content="https://fortdevelopers492-hub.github.io/imagerepo/fort-developers-og-graph-social-media-preview-image.webp">
+
+
+    <link rel="stylesheet" href="css/fort-dev-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        html.no-loader #preloader-container {
+            display: none !important;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- 1. Logo Orbit Preloader (Disappears after exactly 3s) ---
+            const preloader = document.getElementById("preloader-container");
+
+            if (preloader) {
+                setTimeout(() => {
+                preloader.classList.add("fade-out");
+                }, 2000);
+            }
+        });
+    </script>
+    <script src="js/script.js" defer></script>
+    <!-- Inline Early Theme Initialization -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem("fort_theme");
+            if (savedTheme === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+        })();
+    </script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const shouldSkip = sessionStorage.getItem('skipLoader') === 'true' || urlParams.get('skipLoader');
+        
+        if (shouldSkip) {
+            document.documentElement.classList.add('no-loader');
+        
+            sessionStorage.removeItem('skipLoader');
+
+            if (urlParams.has('skipLoader')) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Preserved Preloader Loading Animation Overlay -->
+    <div id="preloader-container">
+    <div class="logo-orbit-wrap">
+        <div class="logo-orbit-ring"></div>
+        <img src="images/fort-logo-no-background.webp" alt="Fort Logo" class="logo-orbit-center">
+    </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <a href="#hero" class="brand-logo-link">
+                    <img src="images/fort-logo-no-background.webp" alt="Fort Developers Logo" class="logo">
+                    <span class="brand-name">Fort Developers</span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="contact-us.html?skipLoader=true">Contact</a></li>
+                <li><a href="#custom-website">Custom Site</a></li>
+                <li><a href="about-us.html?skipLoader=true">About Us</a></li>
+                <li><a href="https://blogs.fortdevelopers.com.ng">Blogs</a></li>
+                <li class="theme-toggle-li">
+                    <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon" id="theme-toggle-icon"></i>
+                        <span id="theme-toggle-text">Dark</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Intro Section -->
+        <section id="hero" class="scroll-section hero-split">
+            <div class="hero-grid-bg"></div>
+            <div class="container hero-split-container">
+                <!-- Left Column: Copy & Dual CTAs -->
+                <div class="hero-left">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-bolt"></i> Web Architecture & Digital Ecosystem
+                    </div>
+                    <h1>Helping Brands Grow With <span class="text-gradient">Websites & Content</span></h1>
+                    <p>From high-converting custom business websites to full-scale digital marketplaces—explore the tools and platforms built by Fort Developers.</p>
+                    
+                    <div class="hero-cta-group">
+                        <a href="https://createawebsite.fortdevelopers.com.ng" target="_blank" class="btn btn-primary-glow">
+                            <i class="fa-solid fa-code"></i> Build a Website
+                        </a>
+                        <a href="#more-from-fort" class="btn btn-outline-light">
+                            Explore Ecosystem <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                    </div>
+
+                    <div class="hero-trust-row">
+                        <span><i class="fa-solid fa-check-circle"></i> Custom Web Apps</span>
+                        <span><i class="fa-solid fa-check-circle"></i> E-Commerce</span>
+                        <span><i class="fa-solid fa-check-circle"></i> Brand Design</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Ecosystem Cards -->
+                <div class="hero-right">
+                    <div class="floating-card main-preview">
+                        <div class="window-dots">
+                            <span></span><span></span><span></span>
+                            <small>fortdevelopers.com.ng</small>
+                        </div>
+                        <div class="preview-body">
+                            <img src="images/fort-logo-border-cropped.webp" alt="Fort Developers" class="preview-logo">
+                            <h3>Fort Digital Suite</h3>
+                            <div class="mini-ecosystem-pills">
+                                <a href="#custom-website" class="eco-pill"><i class="fa-solid fa-globe"></i> Custom Web</a>
+                                <a href="#fort-mart-section" class="eco-pill"><i class="fa-solid fa-store"></i> Fort Mart</a>
+                                <a href="#fort-graphicsmarketplace-section" class="eco-pill"><i class="fa-solid fa-palette"></i> Fort Graphics</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Table of Contents Section -->
+        <section id="table-of-contents" class="scroll-section bg-light">
+            <div class="container">
+                <h2>Table of Contents</h2>
+                <ul class="drawer-links margin-top-md">
+                    <li><a href="#hero"><i class="fa-solid fa-house"></i> Intro / Hero Section</a></li>
+                    <li><a href="#table-of-contents"><i class="fa-solid fa-list"></i> Table of Contents</a></li>
+                    <li><a href="#customer-care"><i class="fa-solid fa-headset"></i> Contact Portals & Social Media Pages</a></li>
+                    <li><a href="#custom-website"><i class="fa-solid fa-code"></i> Custom Website Creation</a></li>
+                    <li><a href="#more-from-fort"><i class="fa-solid fa-cubes"></i> More from Fort</a></li>
+                    <li><a href="#fort-mart-section"><i class="fa-solid fa-store"></i> Fort Mart – Marketplace & Chat</a></li>
+                    <li><a href="#fort-graphicsmarketplace-section"><i class="fa-solid fa-palette"></i> Fort Graphics Marketplace</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact Portals / Customer Care Section -->
+        <section id="customer-care" class="scroll-section">
+            <div class="container">
+                <h2>Contact Portals & Support</h2>
+                <p>Reach out for support, custom website creation, reviews, or queries across our channels.</p>
+                
+                <div class="grid margin-top-md">
+                    <!-- WhatsApp Card -->
+                    <div class="card support-card">
+                        <div class="card-icon" style="color: #25D366;"><i class="fa-brands fa-whatsapp"></i></div>
+                        <h3>WhatsApp Corporate Node</h3>
+                        <p>+2348028241162</p>
+                        <a href="https://wa.me/2348028241162?text=Hi%20Fort%20Developers,%20I%20want%20to%20make%20enquiry%20or%20query." target="_blank" class="btn btn-sm wa-direct-link">Chat on WhatsApp</a>
+                    </div>
+
+                    <!-- Email Card -->
+                    <div class="card support-card">
+                        <div class="card-icon" style="color: #EA4335;"><i class="fa-solid fa-envelope"></i></div>
+                        <h3>E-Mail Support</h3>
+                        <p>fortdevelopers492@gmail.com</p>
+                        <a href="mailto:fortdevelopers492@gmail.com" class="btn btn-sm">Send Email</a>
+                    </div>
+
+                    <!-- Facebook Card -->
+                    <div class="card support-card">
+                        <div class="card-icon" style="color: #1877F2;"><i class="fa-brands fa-facebook"></i></div>
+                        <h3>Facebook Community</h3>
+                        <p>Fort Developers Page</p>
+                        <a href="https://facebook.com/fortdevelopers492" target="_blank" class="btn btn-sm">Visit Facebook</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Website Section -->
+        <section id="custom-website" class="scroll-section bg-light">
+            <div class="container">
+                <h2>Custom Website Creation</h2>
+                <p>Need a tailored business website or application? Contact us today to get started.</p>
+
+                <!-- Animated Code Showcase -->
+                <div class="code-showcase margin-top-md">
+                <div class="code-toolbar">
+                    <div class="code-tabs">
+                    <button type="button" class="code-tab active" data-snippet="web">Custom Site</button>
+                    <button type="button" class="code-tab" data-snippet="store">Fort Mart UI</button>
+                    <button type="button" class="code-tab" data-snippet="chat">Live Chat</button>
+                    </div>
+                    <button type="button" id="replay-code-btn" class="code-replay-btn">
+                    <i class="fa-solid fa-rotate-right"></i> Replay
+                    </button>
+                </div>
+                <pre class="code-screen"><code id="animated-code-output"></code><span class="code-cursor">|</span></pre>
+                </div>                
+
+                <!-- Static Media Player Block -->
+                <div class="ad-media-container margin-top-md">
+                    <picture>
+                        <source media="(min-width: 769px)" srcset="images/flyer-fort-landscape.webp">
+                        <source media="(max-width: 768px)" srcset="images/flyer-fort-potrait.webp">                      
+                        <img src="images/flyer-fort-landscape.webp" alt="Custom Website Flyer" class="ad-media-content">
+                    </picture>
+                </div>
+
+                <div class="margin-top-md">
+                    <a href="https://createawebsite.fortdevelopers.com.ng" target="_blank" class="btn">View Packages and Pricing</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Ecosystem / More From Fort Grid -->
+        <section id="more-from-fort" class="scroll-section">
+            <div class="container">
+                <h2>More From Fort</h2>
+                <p>Discover products built and maintained under the Fort ecosystem.</p>
+
+                <div class="grid margin-top-md">
+                    <div class="card ecosystem-card" onclick="document.querySelector('#fort-mart-section').scrollIntoView()">
+                        <div class="card-img-box">
+                            <img src="images/fort-mart-logo.webp" alt="Fort Mart Logo">
+                        </div>
+                        <h3>Fort Mart</h3>
+                        <p>E-Commerce Marketplace & Live Chat</p>
+                    </div>
+
+                    <div class="card ecosystem-card" onclick="document.querySelector('#fort-graphicsmarketplace-section').scrollIntoView()">
+                        <div class="card-img-box">
+                            <img src="images/fort-graphics-logo.webp" alt="Fort Graphics Logo">
+                        </div>
+                        <h3>Graphics Marketplace</h3>
+                        <p>Hire Designers & Download Assets</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Spotlight Sections -->
+        <section id="fort-mart-section" class="scroll-section bg-light">
+            <div class="container spotlight-box">
+                <img src="images/fort-mart-logo.webp" alt="Fort Mart" class="spotlight-img">
+                <div class="spotlight-details">
+                    <h2>Fort Mart – Marketplace & Chat</h2>
+                    <p>An e-marketplace offering direct buyer and seller interaction. Features integrated live chat communication channels for smooth transactions.</p>
+                    <button class="btn margin-top-sm" onclick="window.open('https://fortmart.com.ng', '_blank')">Visit Platform</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="fort-graphicsmarketplace-section" class="scroll-section">
+            <div class="container spotlight-box">
+                <img src="images/fort-graphics-logo.webp" alt="Fort Graphics Marketplace" class="spotlight-img">
+                <div class="spotlight-details">
+                    <h2>Fort Graphics Marketplace</h2>
+                    <p>Connect with expert designers by submitting graphic design project requests, managing draft approvals, and acquiring verified design assets.</p>
+                    <button class="btn margin-top-sm" onclick="window.open('https://graphics.fortmart.com.ng', '_blank')">Visit Marketplace</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>By using Fort Website, you accept and agree to our 
+                <a href="legal/terms-and-conditions.html">Terms & Conditions</a> and 
+                <a href="legal/privacy-policy.html">Privacy Policy</a>.
+            </p>
+
+            <p class="margin-top-xs">&copy; Fort Developers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+<script>
+    document.getElementById('back-btn').addEventListener('click', () => {
+        if (document.referrer.includes(window.location.hostname) && window.history.length > 1) {
+            sessionStorage.setItem('skipLoader', 'true');
+            history.back();
+        } else {
+            window.location.href = '/?skipLoader=true'
+        }
+    });
+</script>
+
+</body>
+</html>

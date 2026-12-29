@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/fort-logo-no-background.webp" type="image/png">
+    <title>404 - Page Not Found | Fort Developers</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/fort-dev-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Inline Early Theme Initialization (Matches index.html) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem("fort_theme");
+            if (savedTheme === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+        })();
+    </script>
+
+    <style>
+        /* Dedicated 404 Layout Extensions */
+        .error-hero {
+            min-height: calc(100vh - 140px);
+            display: flex;
+            align-items: center;
+            padding: 80px 20px;
+        }
+
+        .error-code-display {
+            font-size: clamp(4.5rem, 10vw, 7.5rem);
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 10px;
+            letter-spacing: -2px;
+        }
+
+        .error-terminal {
+            text-align: left;
+            font-family: Consolas, Monaco, "Courier New", monospace;
+            font-size: 0.88rem;
+            background: #0b1120;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 16px;
+            color: #7dd3fc;
+            margin: 18px 0 22px;
+            line-height: 1.6;
+        }
+
+        .error-terminal .term-err { color: #f87171; }
+        .error-terminal .term-path { color: #facc15; word-break: break-all; }
+        .error-terminal .term-ok { color: #4ade80; }
+
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .quick-link-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary-blue);
+            border-radius: 10px;
+            padding: 20px;
+            text-decoration: none;
+            color: var(--text-dark);
+            text-align: left;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 68, 204, 0.14);
+        }
+
+        .quick-link-card i {
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            margin-bottom: 4px;
+        }
+
+        .quick-link-card strong {
+            font-size: 1rem;
+        }
+
+        .quick-link-card span {
+            font-size: 0.85rem;
+            color: var(--preloader-text);
+        }
+
+        .error-section {
+            padding: 60px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <a href="/index.html?skipLoader=true" class="brand-logo-link">
+                    <img src="/images/fort-logo-no-background.webp" alt="Fort Developers Logo" class="logo">
+                    <span class="brand-name">Fort Developers</span>
+                </a>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/index.html?skipLoader=true">Home</a></li>
+                <li><a href="/contact-us.html?skipLoader=true">Contact</a></li>
+                <li><a href="/index.html?skipLoader=true#custom-website">Custom Site</a></li>
+                <li><a href="/about-us.html?skipLoader=true">About Us</a></li>
+                <li><a href="https://blogs.fortdevelopers.com.ng">Blogs</a></li>
+                <li class="theme-toggle-li">
+                    <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon" id="theme-toggle-icon"></i>
+                        <span id="theme-toggle-text">Dark</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 404 Hero Section (Matches Split Hero Theme) -->
+        <section class="hero-split error-hero">
+            <div class="hero-grid-bg"></div>
+            <div class="container hero-split-container">
+                <!-- Left Column: Error Copy & Actions -->
+                <div class="hero-left">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-triangle-exclamation"></i> HTTP Error 404
+                    </div>
+                    <div class="error-code-display">
+                        <span class="text-gradient">404</span>
+                    </div>
+                    <h1>Page Not Found</h1>
+                    <p>The page you are looking for may have been moved, renamed, or does not exist on the Fort Developers network.</p>
+
+                    <div class="hero-cta-group">
+                        <a href="/index.html?skipLoader=true" class="btn btn-primary-glow">
+                            <i class="fa-solid fa-house"></i> Back to Home
+                        </a>
+                        <button type="button" id="go-back-btn" class="btn btn-outline-light">
+                            <i class="fa-solid fa-arrow-left"></i> Go Back
+                        </button>
+                    </div>
+
+                    <div class="hero-trust-row">
+                        <span><i class="fa-solid fa-check-circle"></i> System Online</span>
+                        <span><i class="fa-solid fa-check-circle"></i> Secure Routing</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Floating Glass Browser Card -->
+                <div class="hero-right">
+                    <div class="floating-card main-preview">
+                        <div class="window-dots">
+                            <span></span><span></span><span></span>
+                            <small>fortdevelopers.com.ng</small>
+                        </div>
+                        <div class="preview-body">
+                            <img src="/images/fort-logo-border-cropped.webp" alt="Fort Developers" class="preview-logo">
+                            <h3>Navigation Diagnostic</h3>
+
+                            <div class="error-terminal">
+                                <div>&gt; GET <span class="term-path" id="missing-path">/unknown</span></div>
+                                <div>&gt; Status: <span class="term-err">404 NOT FOUND</span></div>
+                                <div>&gt; Suggestion: <span class="term-ok">Redirect to valid node</span></div>
+                            </div>
+
+                            <div class="mini-ecosystem-pills">
+                                <a href="/index.html?skipLoader=true#custom-website" class="eco-pill"><i class="fa-solid fa-globe"></i> Custom Web</a>
+                                <a href="/index.html?skipLoader=true#fort-mart-section" class="eco-pill"><i class="fa-solid fa-store"></i> Fort Mart</a>
+                                <a href="/index.html?skipLoader=true#fort-graphicsmarketplace-section" class="eco-pill"><i class="fa-solid fa-palette"></i> Fort Graphics</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Helpful Directory / Quick Links Section -->
+        <section class="error-section bg-light">
+            <div class="container">
+                <h2>Explore Fort Developers</h2>
+                <p>Jump straight to one of our main pages or digital platforms below.</p>
+
+                <div class="quick-links-grid">
+                    <a href="/index.html?skipLoader=true" class="quick-link-card">
+                        <i class="fa-solid fa-house"></i>
+                        <strong>Home Page</strong>
+                        <span>Return to the main Fort Developers hub.</span>
+                    </a>
+
+                    <a href="/about-us.html?skipLoader=true" class="quick-link-card">
+                        <i class="fa-solid fa-users"></i>
+                        <strong>About Us</strong>
+                        <span>Learn about our team and engineering philosophy.</span>
+                    </a>
+
+                    <a href="/contact-us.html?skipLoader=true" class="quick-link-card">
+                        <i class="fa-solid fa-headset"></i>
+                        <strong>Contact Support</strong>
+                        <span>Reach us on WhatsApp, Email, or Facebook.</span>
+                    </a>
+
+                    <a href="https://createawebsite.fortdevelopers.com.ng" target="_blank" class="quick-link-card">
+                        <i class="fa-solid fa-code"></i>
+                        <strong>Build a Website</strong>
+                        <span>View custom website packages and pricing.</span>
+                    </a>
+
+                    <a href="https://blogs.fortdevelopers.com.ng" class="quick-link-card">
+                        <i class="fa-solid fa-newspaper"></i>
+                        <strong>Blogs</strong>
+                        <span>Read articles and updates from Fort Developers.</span>
+                    </a>
+
+                    <a href="https://fortmart.com.ng/fort%20mart%20index.html" target="_blank" class="quick-link-card">
+                        <i class="fa-solid fa-store"></i>
+                        <strong>Fort Mart</strong>
+                        <span>E-Commerce marketplace with live chat.</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Matches index.html) -->
+    <footer>
+        <div class="container">
+            <p>By using Fort Website, you accept and agree to our 
+                <a href="/legal/terms-and-conditions.html">Terms & Conditions</a> and 
+                <a href="/legal/privacy-policy.html">Privacy Policy</a>.
+            </p>
+            <p class="margin-top-xs">&copy; Fort Developers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Display the attempted missing path in the diagnostic terminal
+        const missingPathEl = document.getElementById("missing-path");
+        if (missingPathEl) {
+            missingPathEl.textContent = window.location.pathname || "/unknown";
+        }
+
+        // Go Back button behavior (matches site navigation pattern)
+        const goBackBtn = document.getElementById("go-back-btn");
+        if (goBackBtn) {
+            goBackBtn.addEventListener("click", () => {
+                if (document.referrer.includes(window.location.hostname) && window.history.length > 1) {
+                    sessionStorage.setItem("skipLoader", "true");
+                    history.back();
+                } else {
+                    window.location.href = "/index.html?skipLoader=true";
+                }
+            });
+        }
+
+        // Mobile Hamburger Menu Toggle
+        const hamburger = document.getElementById("hamburger");
+        const navLinks = document.getElementById("nav-links");
+        if (hamburger && navLinks) {
+            hamburger.addEventListener("click", () => {
+                navLinks.classList.toggle("active");
+            });
+        }
+
+        // Theme Toggle (Synced with localStorage 'fort_theme')
+        const themeToggleBtn = document.getElementById("theme-toggle-btn");
+        const themeToggleIcon = document.getElementById("theme-toggle-icon");
+        const themeToggleText = document.getElementById("theme-toggle-text");
+
+        function updateThemeUI(isDark) {
+            if (!themeToggleIcon || !themeToggleText) return;
+            if (isDark) {
+                themeToggleIcon.classList.remove("fa-moon");
+                themeToggleIcon.classList.add("fa-sun");
+                themeToggleText.textContent = "Light";
+            } else {
+                themeToggleIcon.classList.remove("fa-sun");
+                themeToggleIcon.classList.add("fa-moon");
+                themeToggleText.textContent = "Dark";
+            }
+        }
+
+        updateThemeUI(document.documentElement.getAttribute("data-theme") === "dark");
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener("click", () => {
+                const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+                if (isDark) {
+                    document.documentElement.removeAttribute("data-theme");
+                    localStorage.setItem("fort_theme", "light");
+                    updateThemeUI(false);
+                } else {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                    localStorage.setItem("fort_theme", "dark");
+                    updateThemeUI(true);
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
