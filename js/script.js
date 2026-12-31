@@ -64,6 +64,36 @@ document.addEventListener("DOMContentLoaded", () => {
     sections.forEach(revealSection);
   }
 
+  function revealVisibleSections() {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    sections.forEach((section) => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top < vh * 0.95 && rect.bottom > 0) {
+        section.classList.add("visible");
+      }
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { root: null, threshold: 0, rootMargin: "0px 0px -5% 0px" }
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+revealVisibleSections();
+window.addEventListener("scroll", revealVisibleSections, { passive: true });
+window.addEventListener("hashchange", revealVisibleSections);
+
   // --- 4. Article Search Bar ---
   const searchInput = document.getElementById("article-search");
   const blogCards = document.querySelectorAll(".blog-card");
