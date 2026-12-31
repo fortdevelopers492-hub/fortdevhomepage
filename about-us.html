@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="images/fort-logo-no-background.webp" type="image/png">
     <title>Fort Developers - About Us</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
     <style>
         :root {
             --primary: #0a192f;
@@ -246,7 +247,7 @@
             border-radius: 6px;
         }
 
-        .media-container-ad img, 
+        .media-container-ad img,
         .media-container-ad video {
             width: 100%;
             height: auto;
@@ -308,7 +309,7 @@
             border-radius: 8px;
             border: 1px solid var(--fort-gray-border);
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
-        }        
+        }
 
         .margin-top-md { margin-top: 25px; }
 
@@ -339,30 +340,15 @@
             margin-bottom: 10px;
         }
 
-        /* =========================================================
-        CUSTOM SCROLLBAR STYLES (Code 1 & Code 2)
-        ========================================================= */
-
-        /* Firefox standard scrollbar properties */
+        /* Custom Scrollbar Styles */
         * {
             scrollbar-width: thin;
             scrollbar-color: var(--fort-blue-light, #3182ce) rgba(0, 0, 0, 0.05);
         }
 
-        /* =========================================================
-        CUSTOM SCROLLBAR STYLES (Code 1 & Code 2)
-        ========================================================= */
-
-        /* Firefox standard scrollbar properties */
-        * {
-            scrollbar-width: thin;
-            scrollbar-color: var(--fort-blue-light, #3182ce) rgba(0, 0, 0, 0.05);
-        }
-
-        /* WebKit-based browsers (Chrome, Edge, Safari) */
         ::-webkit-scrollbar {
             width: 7px !important;
-            height: 7px !important; /* Handles horizontal scrollbars on <pre> and tables */
+            height: 7px !important;
         }
 
         ::-webkit-scrollbar-track {
@@ -376,35 +362,20 @@
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: #0288d1 !important; /* Subtle hover highlight matching accent colors */
+            background: #0288d1 !important;
         }
 
+        /* Shared Preloader Styles (preloader.css) */
         html.no-loader #preloader-container {
             display: none !important;
         }
 
-        /* --- Preserved Preloader Animation Styles --- */
-        #preloader-container.fade-out {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }   
-
-        .preloader-logo {
-            width: 110px;
-            height: 110px;
-            object-fit: contain;
-            margin-bottom: 25px;
-            animation: logoHeartbeat 1.4s ease-in-out infinite;
-        }        
-        
         #preloader-container {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100vw;
             height: 100vh;
-            background-color: #ffffff;
+            background-color: var(--preloader-bg, #ffffff);
             z-index: 99999;
             display: flex;
             flex-direction: column;
@@ -413,42 +384,11 @@
             transition: opacity 0.5s ease, visibility 0.5s ease, background-color 0.3s ease;
         }
 
-        .preloader-text {
-            margin-top: 10px;
-            font-size: 0.85rem;
-            color: #718096;
-            font-weight: 600;
+        #preloader-container.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
         }
-
-        .classic-loader.dual-ring {
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            border: 4px solid transparent;
-            border-top-color: #0044cc;
-            border-bottom-color: #0044cc;
-            animation: spinClockwise 1.1s linear infinite;
-            position: relative;
-        }
-
-        .classic-loader.dual-ring::before {
-            content: "";
-            position: absolute;
-            inset: 8px;
-            border-radius: 50%;
-            border: 3px solid transparent;
-            border-left-color: #38bdf8;
-            border-right-color: #38bdf8;
-            animation: spinCounter 0.8s linear infinite;
-        }
-
-        @keyframes spinClockwise {
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes spinCounter {
-            to { transform: rotate(-360deg); }
-        }   
 
         .logo-orbit-wrap {
             position: relative;
@@ -463,7 +403,7 @@
             inset: 0;
             border-radius: 50%;
             border: 3px solid rgba(0, 68, 204, 0.15);
-            border-top-color: #0044cc;
+            border-top-color: var(--primary-blue, #0044cc);
             animation: orbitSpin 1s linear infinite;
         }
 
@@ -479,18 +419,64 @@
         }
     </style>
     <script>
-        const urlParams = new URLSearchParams(window.location.search);
-        const shouldSkip = sessionStorage.getItem('skipLoader') === 'true' || urlParams.get('skipLoader');
-        
-        if (shouldSkip) {
-            document.documentElement.classList.add('no-loader');
-        
-            sessionStorage.removeItem('skipLoader');
+        /* Shared Preloader Logic (preloader.js) */
+        (function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const shouldSkip =
+                sessionStorage.getItem("skipLoader") === "true" || urlParams.has("skipLoader");
 
-            if (urlParams.has('skipLoader')) {
-                window.history.replaceState({}, document.title, window.location.pathname);
+            if (shouldSkip) {
+                document.documentElement.classList.add("no-loader");
+                sessionStorage.removeItem("skipLoader");
+
+                if (urlParams.has("skipLoader")) {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
             }
-        }
+
+            const MAX_WAIT_MS = 2000;
+            const FADE_CLEANUP_MS = 550;
+            let dismissed = false;
+
+            function dismissPreloader() {
+                if (dismissed) return;
+                dismissed = true;
+
+                const preloader = document.getElementById("preloader-container");
+                if (!preloader) return;
+
+                preloader.classList.add("fade-out");
+                window.setTimeout(() => {
+                    preloader.style.display = "none";
+                }, FADE_CLEANUP_MS);
+            }
+
+            if (!shouldSkip) {
+                window.addEventListener(
+                    "load",
+                    () => window.setTimeout(dismissPreloader, 250),
+                    { once: true }
+                );
+                window.setTimeout(dismissPreloader, MAX_WAIT_MS);
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const backBtn = document.getElementById("back-btn");
+                if (!backBtn) return;
+
+                backBtn.addEventListener("click", () => {
+                    if (
+                        document.referrer.includes(window.location.hostname) &&
+                        window.history.length > 1
+                    ) {
+                        sessionStorage.setItem("skipLoader", "true");
+                        history.back();
+                    } else {
+                        window.location.href = "/?skipLoader=true";
+                    }
+                });
+            });
+        })();
     </script>
 </head>
 <body>
@@ -501,7 +487,7 @@
             <div class="logo-orbit-ring"></div>
             <img src="images/fort-logo-no-background.webp" alt="Fort Logo" class="logo-orbit-center">
         </div>
-    </div>    
+    </div>
 
     <div class="container">
         <a href="index.html" class="back-btn" id="back-btn">← Go Back</a>
@@ -519,7 +505,7 @@
 
             <h2>Who We Are</h2>
             <p>Fort Developers is an elite, highly structured team of software engineers, system architects, and web developers dedicated to creating high-performance web applications and digital platforms for public use. We build robust, reliable, and secure digital infrastructure designed to solve real-world problems, optimize commercial workflows, and empower businesses and consumers globally through modular software design. Our team was forged on the principle that the modern web requires agile, scalable solutions capable of adapting to shifting security paradigms and immense transactional traffic. By pooling our technical knowledge across server-side engineering, database normalization, and frontend performance optimizations, we deliver cohesive software ecosystems that eliminate common friction points for users across the globe.</p>
-            
+
             <!-- SPLIT GRID: LEFT TEXT, RIGHT IMAGE -->
             <div class="grid-split">
                 <div>
@@ -528,17 +514,17 @@
                 </div>
                 <!-- IMAGE SLOT: RIGHT SIDE -->
                 <div class="img-slot img-side">
-                    <img src="images/fort-dev-laptop-image.webp" alt="Engineering Excellence">
+                    <img src="images/fort-dev-laptop-image.webp" alt="Engineering Excellence" loading="lazy">
                 </div>
             </div>
 
             <h2>Our Engineering Philosophy</h2>
-            
+
             <!-- SPLIT GRID: LEFT IMAGE, RIGHT TEXT -->
             <div class="grid-split reverse">
                 <!-- IMAGE SLOT: LEFT SIDE -->
                 <div class="img-slot img-side">
-                    <img src="images/fort-logo.webp" alt="Data Security Framework">
+                    <img src="images/fort-logo.webp" alt="Data Security Framework" loading="lazy">
                 </div>
                 <div>
                     <p>At Fort Developers, we believe that software should be highly accessible, safe, and lightning-fast. Our development pipelines focus on data synchronization controls, encrypted localized memory storage, and scalable frontend architectures. We actively manage and deploy public platforms—such as our flagship digital marketplace, Fort Mart—ensuring that data logic, catalog grids, and user interactions remain smooth, predictable, and protected across multi-grid web layouts.</p>
@@ -601,33 +587,12 @@
                         <div class="card-icon" style="color: #1877F2;"><i class="fa-brands fa-facebook"></i></div>
                         <h3>Facebook Community</h3>
                         <p>Fort Developers Page</p>
-                        <a href="https://facebook.com/fortdevelopers492" target="_blank" class="back-btn">Visit Facebook</a>
+                        <a href="https://facebook.com/fortdevelopersdl492" target="_blank" class="back-btn">Visit Facebook</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const preloader = document.getElementById("preloader-container");
-
-        if (preloader) {
-            setTimeout(() => {
-            preloader.classList.add("fade-out");
-            }, 2000);
-        }
-    });
-
-    document.getElementById('back-btn').addEventListener('click', () => {
-        if (document.referrer.includes(window.location.hostname) && window.history.length > 1) {
-            sessionStorage.setItem('skipLoader', 'true');
-            history.back();
-        } else {
-            window.location.href = '/?skipLoader=true'
-        }
-    });
-</script>
 
 </body>
 </html>

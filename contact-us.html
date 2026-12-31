@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="images/fort-logo-no-background.webp" type="image/png">
     <title>Fort Developers - Contact Us</title>
-    
+
     <!-- FontAwesome Icons for Social & Portal Badges -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
     <style>
         :root {
@@ -123,30 +124,30 @@
             margin-top: 20px;
         }
 
-        .header-inline-edit-row { 
-            display: flex; 
-            align-items: center; 
-            gap: 12px; 
+        .header-inline-edit-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
-        .suite-extensions-vertical-stack { 
-            display: flex; 
-            flex-direction: column; 
-            gap: 16px; 
+        .suite-extensions-vertical-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
         }
 
         .margin-top-md { margin-top: 20px; }
         .margin-top-xs { margin-top: 4px; }
         .text-muted { color: var(--fort-gray-slate); font-size: 0.95rem; line-height: 1.5; }
 
-        .suite-extension-row-card { 
-            display: flex; 
-            align-items: center; 
-            justify-content: space-between; 
-            gap: 15px; 
-            padding: 20px; 
-            border: 1px solid var(--fort-gray-border); 
-            background-color: var(--fort-white-snow); 
+        .suite-extension-row-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 20px;
+            border: 1px solid var(--fort-gray-border);
+            background-color: var(--fort-white-snow);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
@@ -205,7 +206,7 @@
         @media (max-width: 768px) {
             .page-card { padding: 25px; }
             h1 { font-size: 2rem; }
-            
+
             .suite-extension-row-card {
                 flex-direction: column;
                 align-items: flex-start;
@@ -221,20 +222,15 @@
             }
         }
 
-        /* =========================================================
-        CUSTOM SCROLLBAR STYLES (Code 1 & Code 2)
-        ========================================================= */
-
-        /* Firefox standard scrollbar properties */
+        /* Custom Scrollbar Styles */
         * {
             scrollbar-width: thin;
             scrollbar-color: var(--fort-blue-light, #3182ce) rgba(0, 0, 0, 0.05);
         }
 
-        /* WebKit-based browsers (Chrome, Edge, Safari) */
         ::-webkit-scrollbar {
             width: 7px !important;
-            height: 7px !important; /* Handles horizontal scrollbars on <pre> and tables */
+            height: 7px !important;
         }
 
         ::-webkit-scrollbar-track {
@@ -248,31 +244,20 @@
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: #0288d1 !important; /* Subtle hover highlight matching accent colors */
+            background: #0288d1 !important;
         }
 
-        /* --- Preserved Preloader Animation Styles --- */
-        #preloader-container.fade-out {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }   
+        /* Shared Preloader Styles (preloader.css) */
+        html.no-loader #preloader-container {
+            display: none !important;
+        }
 
-        .preloader-logo {
-            width: 110px;
-            height: 110px;
-            object-fit: contain;
-            margin-bottom: 25px;
-            animation: logoHeartbeat 1.4s ease-in-out infinite;
-        }        
-        
         #preloader-container {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100vw;
             height: 100vh;
-            background-color: #ffffff;
+            background-color: var(--preloader-bg, #ffffff);
             z-index: 99999;
             display: flex;
             flex-direction: column;
@@ -281,42 +266,11 @@
             transition: opacity 0.5s ease, visibility 0.5s ease, background-color 0.3s ease;
         }
 
-        .preloader-text {
-            margin-top: 10px;
-            font-size: 0.85rem;
-            color: #718096;
-            font-weight: 600;
+        #preloader-container.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
         }
-
-        .classic-loader.dual-ring {
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            border: 4px solid transparent;
-            border-top-color: #0044cc;
-            border-bottom-color: #0044cc;
-            animation: spinClockwise 1.1s linear infinite;
-            position: relative;
-        }
-
-        .classic-loader.dual-ring::before {
-            content: "";
-            position: absolute;
-            inset: 8px;
-            border-radius: 50%;
-            border: 3px solid transparent;
-            border-left-color: #38bdf8;
-            border-right-color: #38bdf8;
-            animation: spinCounter 0.8s linear infinite;
-        }
-
-        @keyframes spinClockwise {
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes spinCounter {
-            to { transform: rotate(-360deg); }
-        }   
 
         .logo-orbit-wrap {
             position: relative;
@@ -331,7 +285,7 @@
             inset: 0;
             border-radius: 50%;
             border: 3px solid rgba(0, 68, 204, 0.15);
-            border-top-color: #0044cc;
+            border-top-color: var(--primary-blue, #0044cc);
             animation: orbitSpin 1s linear infinite;
         }
 
@@ -347,18 +301,64 @@
         }
     </style>
     <script>
-        const urlParams = new URLSearchParams(window.location.search);
-        const shouldSkip = sessionStorage.getItem('skipLoader') === 'true' || urlParams.get('skipLoader');
-        
-        if (shouldSkip) {
-            document.documentElement.classList.add('no-loader');
-        
-            sessionStorage.removeItem('skipLoader');
+        /* Shared Preloader Logic (preloader.js) */
+        (function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const shouldSkip =
+                sessionStorage.getItem("skipLoader") === "true" || urlParams.has("skipLoader");
 
-            if (urlParams.has('skipLoader')) {
-                window.history.replaceState({}, document.title, window.location.pathname);
+            if (shouldSkip) {
+                document.documentElement.classList.add("no-loader");
+                sessionStorage.removeItem("skipLoader");
+
+                if (urlParams.has("skipLoader")) {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
             }
-        }
+
+            const MAX_WAIT_MS = 2000;
+            const FADE_CLEANUP_MS = 550;
+            let dismissed = false;
+
+            function dismissPreloader() {
+                if (dismissed) return;
+                dismissed = true;
+
+                const preloader = document.getElementById("preloader-container");
+                if (!preloader) return;
+
+                preloader.classList.add("fade-out");
+                window.setTimeout(() => {
+                    preloader.style.display = "none";
+                }, FADE_CLEANUP_MS);
+            }
+
+            if (!shouldSkip) {
+                window.addEventListener(
+                    "load",
+                    () => window.setTimeout(dismissPreloader, 250),
+                    { once: true }
+                );
+                window.setTimeout(dismissPreloader, MAX_WAIT_MS);
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const backBtn = document.getElementById("back-btn");
+                if (!backBtn) return;
+
+                backBtn.addEventListener("click", () => {
+                    if (
+                        document.referrer.includes(window.location.hostname) &&
+                        window.history.length > 1
+                    ) {
+                        sessionStorage.setItem("skipLoader", "true");
+                        history.back();
+                    } else {
+                        window.location.href = "/?skipLoader=true";
+                    }
+                });
+            });
+        })();
     </script>
 </head>
 <body>
@@ -385,9 +385,9 @@
                     <h2>Contact Portals & Social Media Pages</h2>
                 </div>
                 <p class="margin-top-xs text-muted">For complaints, ratings, reviews, feedback, website creation, account verification, and technical assistance, connect with our team through the portals below:</p>
-                
+
                 <div class="suite-extensions-vertical-stack margin-top-md">
-                    
+
                     <!-- WhatsApp Card -->
                     <div class="suite-extension-row-card rounded-rect">
                         <div class="card-info">
@@ -422,10 +422,10 @@
                             <span class="card-icon" style="color: #1877F2;"><i class="fa-brands fa-facebook"></i></span>
                             <div>
                                 <strong>Facebook Page:</strong><br>
-                                <a href="https://facebook.com/fortdevelopers492" target="_blank" style="color: var(--fort-blue-light); text-decoration: none; font-weight: 700;">Fort Developers</a>
+                                <a href="https://facebook.com/fortdevelopersdl492" target="_blank" style="color: var(--fort-blue-light); text-decoration: none; font-weight: 700;">Fort Developers</a>
                             </div>
                         </div>
-                        <a href="https://facebook.com/fortdevelopers492" target="_blank" class="card-btn-link">
+                        <a href="https://facebook.com/fortdevelopersdl492" target="_blank" class="card-btn-link">
                             <button class="btn-blue"><i class="fa-brands fa-facebook"></i> View Our Facebook Page</button>
                         </a>
                     </div>
@@ -435,27 +435,6 @@
 
         </div>
     </div>
-
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const preloader = document.getElementById("preloader-container");
-
-        if (preloader) {
-            setTimeout(() => {
-            preloader.classList.add("fade-out");
-            }, 2000);
-        }
-    });
-
-    document.getElementById('back-btn').addEventListener('click', () => {
-        if (document.referrer.includes(window.location.hostname) && window.history.length > 1) {
-            sessionStorage.setItem('skipLoader', 'true');
-            history.back();
-        } else {
-            window.location.href = '/?skipLoader=true'
-        }
-    });
-</script>
 
 </body>
 </html>

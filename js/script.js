@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-
   // --- 2. Mobile Menu Navigation Controller ---
   const hamburger = document.querySelector(".hamburger");
   const navLinks = document.querySelector(".nav-links");
@@ -119,9 +118,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-});
 
-// --- 7. Animated Code Showcase (Slower typing + Replay on scroll back) ---
+  // --- 7. Animated Code Showcase (Slower typing + Replay on scroll back) ---
   const codeOutput = document.getElementById("animated-code-output");
   const replayBtn = document.getElementById("replay-code-btn");
   const codeTabs = document.querySelectorAll(".code-tab");
@@ -145,7 +143,7 @@ async function addToCart(item) {
 channel.on("message", (msg) => {
   renderBubble(msg.sender, msg.text);
   playNotificationTone();
-});`
+});`,
     };
 
     let activeKey = "web";
@@ -172,7 +170,6 @@ channel.on("message", (msg) => {
         i++;
 
         if (i <= text.length) {
-          // Slower pace (~50ms per char) + brief pause at newlines
           const delay = nextChar === "\n" ? 160 : 50;
           typingTimer = setTimeout(step, delay);
         }
@@ -201,7 +198,7 @@ channel.on("message", (msg) => {
       tab.addEventListener("click", () => {
         codeTabs.forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
-        activeKey = tab.dataset.sn.ippet;
+        activeKey = tab.dataset.snippet || "web";
         runCodeTypewriter(activeKey);
       });
     });
@@ -210,8 +207,7 @@ channel.on("message", (msg) => {
       replayBtn.addEventListener("click", () => runCodeTypewriter(activeKey));
     }
   }
-  
-// <-- Make sure this closing bracket of DOMContentLoaded is AFTER the code above!
+});
 
 // --- Giveaway Countdown Timer Logic ---
 const timerDays = document.getElementById("timer-days");
@@ -228,7 +224,10 @@ if (timerDays && timerHours && timerMinutes && timerSeconds) {
     const difference = giveawayTargetDate.getTime() - currentTime;
 
     if (difference <= 0) {
-      document.getElementById("giveaway-timer").innerHTML = "<p><strong>Giveaway Ended!</strong></p>";
+      const timerEl = document.getElementById("giveaway-timer");
+      if (timerEl) {
+        timerEl.innerHTML = "<p><strong>Giveaway Ended!</strong></p>";
+      }
       return;
     }
 

@@ -1,0 +1,52 @@
+/* Shared Preloader Styles */
+html.no-loader #preloader-container {
+  display: none !important;
+}
+
+#preloader-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--preloader-bg, #ffffff);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.5s ease, visibility 0.5s ease, background-color 0.3s ease;
+}
+
+#preloader-container.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.logo-orbit-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+}
+
+.logo-orbit-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(0, 68, 204, 0.15);
+  border-top-color: var(--primary-blue, #0044cc);
+  animation: orbitSpin 1s linear infinite;
+}
+
+.logo-orbit-center {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}

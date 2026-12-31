@@ -21,23 +21,39 @@
 
 
     <link rel="stylesheet" href="css/fort-dev-styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
     <style>
         html.no-loader #preloader-container {
             display: none !important;
         }
     </style>
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            // --- 1. Logo Orbit Preloader (Disappears after exactly 3s) ---
-            const preloader = document.getElementById("preloader-container");
+    (function () {
+        const MAX_WAIT_MS = 2200;
+        const FADE_CLEANUP_MS = 550;
+        let dismissed = false;
 
-            if (preloader) {
-                setTimeout(() => {
-                preloader.classList.add("fade-out");
-                }, 2000);
-            }
-        });
+        function dismissPreloader() {
+        if (dismissed) return;
+        dismissed = true;
+
+        const preloader = document.getElementById("preloader-container");
+        if (!preloader) return;
+
+        preloader.classList.add("fade-out");
+        window.setTimeout(() => {
+            preloader.style.display = "none";
+        }, FADE_CLEANUP_MS);
+        }
+
+        // Dismiss once the page finishes loading (with a short cap), or at MAX_WAIT_MS on slow links
+        window.addEventListener("load", () => {
+        window.setTimeout(dismissPreloader, 300);
+        }, { once: true });
+
+        window.setTimeout(dismissPreloader, MAX_WAIT_MS);
+    })();
     </script>
     <script src="js/script.js" defer></script>
     <!-- Inline Early Theme Initialization -->
@@ -200,7 +216,7 @@
                         <div class="card-icon" style="color: #1877F2;"><i class="fa-brands fa-facebook"></i></div>
                         <h3>Facebook Community</h3>
                         <p>Fort Developers Page</p>
-                        <a href="https://facebook.com/fortdevelopers492" target="_blank" class="btn btn-sm">Visit Facebook</a>
+                        <a href="https://facebook.com/fortdevelopersdl492" target="_blank" class="btn btn-sm">Visit Facebook</a>
                     </div>
                 </div>
             </div>
@@ -232,7 +248,7 @@
                     <picture>
                         <source media="(min-width: 769px)" srcset="images/flyer-fort-landscape.webp">
                         <source media="(max-width: 768px)" srcset="images/flyer-fort-potrait.webp">                      
-                        <img src="images/flyer-fort-landscape.webp" alt="Custom Website Flyer" class="ad-media-content">
+                        <img loading="lazy" src="images/flyer-fort-landscape.webp" alt="Custom Website Flyer" class="ad-media-content">
                     </picture>
                 </div>
 
@@ -251,7 +267,7 @@
                 <div class="grid margin-top-md">
                     <div class="card ecosystem-card" onclick="document.querySelector('#fort-mart-section').scrollIntoView()">
                         <div class="card-img-box">
-                            <img src="images/fort-mart-logo.webp" alt="Fort Mart Logo">
+                            <img loading="lazy" src="images/fort-mart-logo.webp" alt="Fort Mart Logo">
                         </div>
                         <h3>Fort Mart</h3>
                         <p>E-Commerce Marketplace & Live Chat</p>
@@ -259,7 +275,7 @@
 
                     <div class="card ecosystem-card" onclick="document.querySelector('#fort-graphicsmarketplace-section').scrollIntoView()">
                         <div class="card-img-box">
-                            <img src="images/fort-graphics-logo.webp" alt="Fort Graphics Logo">
+                            <img loading="lazy" src="images/fort-graphics-logo.webp" alt="Fort Graphics Logo">
                         </div>
                         <h3>Graphics Marketplace</h3>
                         <p>Hire Designers & Download Assets</p>
@@ -271,7 +287,7 @@
         <!-- Product Spotlight Sections -->
         <section id="fort-mart-section" class="scroll-section bg-light">
             <div class="container spotlight-box">
-                <img src="images/fort-mart-logo.webp" alt="Fort Mart" class="spotlight-img">
+                <img loading="lazy" src="images/fort-mart-logo.webp" alt="Fort Mart" class="spotlight-img">
                 <div class="spotlight-details">
                     <h2>Fort Mart – Marketplace & Chat</h2>
                     <p>An e-marketplace offering direct buyer and seller interaction. Features integrated live chat communication channels for smooth transactions.</p>
@@ -282,7 +298,7 @@
 
         <section id="fort-graphicsmarketplace-section" class="scroll-section">
             <div class="container spotlight-box">
-                <img src="images/fort-graphics-logo.webp" alt="Fort Graphics Marketplace" class="spotlight-img">
+                <img loading="lazy" src="images/fort-graphics-logo.webp" alt="Fort Graphics Marketplace" class="spotlight-img">
                 <div class="spotlight-details">
                     <h2>Fort Graphics Marketplace</h2>
                     <p>Connect with expert designers by submitting graphic design project requests, managing draft approvals, and acquiring verified design assets.</p>
@@ -305,14 +321,17 @@
     </footer>
 
 <script>
-    document.getElementById('back-btn').addEventListener('click', () => {
-        if (document.referrer.includes(window.location.hostname) && window.history.length > 1) {
-            sessionStorage.setItem('skipLoader', 'true');
-            history.back();
-        } else {
-            window.location.href = '/?skipLoader=true'
-        }
+  const backBtn = document.getElementById("back-btn");
+  if (backBtn) {
+    backBtn.addEventListener("click", () => {
+      if (document.referrer.includes(window.location.hostname) && window.history.length > 1) {
+        sessionStorage.setItem("skipLoader", "true");
+        history.back();
+      } else {
+        window.location.href = "/?skipLoader=true";
+      }
     });
+  }
 </script>
 
 </body>
