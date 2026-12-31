@@ -15,25 +15,54 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // --- 3. Intersection Observer (Scroll Reveal Animations) ---
+// --- 3. Intersection Observer (Scroll Reveal Animations) ---
   const sections = document.querySelectorAll(".scroll-section");
   const observerOptions = {
     root: null,
-    threshold: 0.12,
+    threshold: 0.05,
   };
 
-  const sectionObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
+  function revealSection(section) {
+    section.classList.add("visible");
+  }
+
+  function revealSectionsInViewport() {
+    const triggerY = window.innerHeight * 0.98;
+    sections.forEach((section) => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= triggerY) {
+        revealSection(section);
       }
     });
-  }, observerOptions);
+  }
 
-  sections.forEach((section) => {
-    sectionObserver.observe(section);
-  });
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          revealSection(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach((section) => {
+      sectionObserver.observe(section);
+    });
+
+    revealSectionsInViewport();
+    window.addEventListener("scroll", revealSectionsInViewport, { passive: true });
+    window.addEventListener("load", revealSectionsInViewport, { once: true });
+    window.setTimeout(() => {
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= window.innerHeight * 1.25) {
+          revealSection(section);
+        }
+      });
+    }, 1500);
+  } else {
+    sections.forEach(revealSection);
+  }
 
   // --- 4. Article Search Bar ---
   const searchInput = document.getElementById("article-search");
